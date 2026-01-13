@@ -19,7 +19,6 @@
             overflow-x: hidden;
         }
 
-        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -50,8 +49,8 @@
         }
         nav a:hover {
     color: #667eea;
-    transform: scale(1.15);   /* POP effect */
-    text-shadow: 0 0 8px rgba(102,126,234,0.8); /* TWINKLE glow */
+    transform: scale(1.15);   
+    text-shadow: 0 0 8px rgba(102,126,234,0.8); 
     background: rgba(102,126,234,0.1);
 }
 
@@ -70,7 +69,6 @@
             width: 100%;
         }
 
-        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -174,7 +172,6 @@ nav a:hover {
     transform: scale(1.08) translateY(-3px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.3);
 }
-        /* Section Styles */
         section {
             padding: 4rem 2rem;
             max-width: 1200px;
@@ -199,7 +196,6 @@ nav a:hover {
             border-radius: 2px;
         }
 
-        /* Skills Section */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -242,7 +238,6 @@ nav a:hover {
 .education-card:hover {
     box-shadow: 0 0 25px rgba(102,126,234,0.7);
 }
-        /* Projects Section */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -284,7 +279,6 @@ nav a:hover {
             line-height: 1.6;
         }
 
-        /* Experience Section */
         .timeline {
             position: relative;
             padding: 2rem 0;
@@ -326,7 +320,6 @@ nav a:hover {
             line-height: 1.6;
         }
 
-        /* Education Section */
         .education-grid {
             display: grid;
             gap: 2rem;
@@ -361,7 +354,7 @@ nav a:hover {
             margin-top: 0.5rem;
         }
 
-        /* Certifications */
+
         .cert-grid {
             display: flex;
             flex-wrap: wrap;
@@ -385,7 +378,6 @@ nav a:hover {
             transform: translateY(-5px);
         }
 
-        /* Footer */
         footer {
             background: rgba(0,0,0,0.8);
             color: white;
@@ -398,7 +390,6 @@ nav a:hover {
             text-decoration: none;
         }
 
-        /* Animations */
         .fade-in {
             opacity: 0;
             transform: translateY(20px);
@@ -592,7 +583,7 @@ nav a:hover {
     </footer>
 
     <script>
-        // Smooth scrolling
+  
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -606,7 +597,6 @@ nav a:hover {
             });
         });
 
-        // Intersection Observer for fade-in animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -100px 0px'
@@ -624,7 +614,6 @@ nav a:hover {
             observer.observe(element);
         });
 
-        // Active nav link on scroll
         window.addEventListener('scroll', () => {
             let current = '';
             const sections = document.querySelectorAll('section');
