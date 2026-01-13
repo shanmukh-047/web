@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanmukh M H - Python Full-Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            position: relative;
+            padding: 6px 10px;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        nav a:hover {
+    color: #667eea;
+    transform: scale(1.15);   /* POP effect */
+    text-shadow: 0 0 8px rgba(102,126,234,0.8); /* TWINKLE glow */
+    background: rgba(102,126,234,0.1);
+}
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes sparkle {
+    0% { box-shadow: 0 0 5px #667eea; }
+    50% { box-shadow: 0 0 15px #764ba2; }
+    100% { box-shadow: 0 0 5px #667eea; }
+}
+
+nav a:hover {
+    animation: sparkle 0.8s infinite alternate;
+}
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .role {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .btn:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: white;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+        .skill-category:hover,
+.project-card:hover,
+.education-card:hover {
+    box-shadow: 0 0 25px rgba(102,126,234,0.7);
+}
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .project-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-item h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .company {
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .education-card:hover {
+            transform: scale(1.02);
+        }
+
+        .education-card h3 {
+            color: #667eea;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .institution {
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .details {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .cert-badge {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .cert-badge:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .role {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Shanmukh M Hebballi</h1>
+            <p class="role">Python Full-Stack Developer & Data Analyst</p>
+            <p>Enthusiastic developer skilled in backend development, REST API design, database management, and responsive web development. Building scalable applications using Python, Django, JavaScript, and modern web technologies.</p>
+            <div class="contact-links">
+                <a href="mailto:shanmukhhebballi5@gmail.com" class="btn btn-primary" target="_blank">Email</a>
+                <a href="tel:+917892823912" class="btn btn-secondary">+91 7892823912</a>
+                <a href="https://linkedin.com/in/shanmukh-hebballi" class="btn btn-secondary" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h3>Programming Languages</h3>
+                <ul>
+                    <li>Python</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-category fade-in">
+                <h3>Frameworks & Libraries</h3>
+                <ul>
+                    <li>Django</li>
+                    <li>Django REST Framework</li>
+                    <li>TensorFlow</li>
+                </ul>
+            </div>
+            <div class="skill-category fade-in">
+                <h3>Web Technologies</h3>
+                <ul>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>Responsive Design</li>
+                </ul>
+            </div>
+            <div class="skill-category fade-in">
+                <h3>Backend Development</h3>
+                <ul>
+                    <li>REST APIs</li>
+                    <li>Authentication</li>
+                    <li>Middleware</li>
+                    <li>MVC/MVT Architecture</li>
+                </ul>
+            </div>
+            <div class="skill-category fade-in">
+                <h3>Databases</h3>
+                <ul>
+                    <li>MySQL</li>
+                    <li>SQLite</li>
+                    <li>Power BI</li>
+                </ul>
+            </div>
+            <div class="skill-category fade-in">
+                <h3>Tools & Concepts</h3>
+                <ul>
+                    <li>Git Version Control</li>
+                    <li>VS Code</li>
+                    <li>OOP Principles</li>
+                    <li>API Integration</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Heart Health Detection Web App</h3>
+                    <p class="project-tech">Python • Django • TensorFlow • HTML/CSS</p>
+                </div>
+                <div class="project-body">
+                    <p>Developed a Django-based web application to analyze audio signals for heart abnormality detection using machine learning models and backend APIs. Integrated TensorFlow for accurate predictions.</p>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Smart-Agro Web Platform</h3>
+                    <p class="project-tech">Django • TensorFlow • JavaScript • SQL</p>
+                </div>
+                <div class="project-body">
+                    <p>Built a full-stack agriculture portal with soil classification, product listings, and ML-powered predictions. Features include user authentication, dynamic product management, and predictive analytics.</p>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Digital Police Complaint System</h3>
+                    <p class="project-tech">Django • HTML/CSS • MySQL</p>
+                </div>
+                <div class="project-body">
+                    <p>Developed an online portal for complaint registration with secure authentication and comprehensive admin dashboard. Implemented MySQL database for efficient data management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <h3>Python Full-Stack Developer Intern</h3>
+                <p class="company">Pentagon Space, Bengaluru</p>
+                <p class="date">Mar 2025 – Sep 2025</p>
+                <p>Focused on Django framework, REST APIs development, and frontend integration. Working on building scalable web applications with modern development practices.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <h3>Full-Stack Developer Intern</h3>
+                <p class="company">Svarks Technologies, Hubli</p>
+                <p class="date">Sep 2024 – Mar 2025</p>
+                <p>Worked on Django applications, SQL operations, and backend module development. Gained hands-on experience in full-stack development and database management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-grid">
+            <div class="education-card fade-in">
+                <h3>Bachelor of Engineering in Information Science</h3>
+                <p class="institution">SKSVMACET, Laxmeshwar</p>
+                <p class="details">2021 – 2025 | CGPA: 8.1/10</p>
+            </div>
+            <div class="education-card fade-in">
+                <h3>Pre-University Course (PUC)</h3>
+                <p class="institution">Sant Annies PU College, Haveri</p>
+                <p class="details">2019 – 2021 | 79.66%</p>
+            </div>
+            <div class="education-card fade-in">
+                <h3>Secondary School (SSLC)</h3>
+                <p class="institution">Shree Sharada English Medium School</p>
+                <p class="details">2018 – 2019 | 80.96%</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="section-title">Certifications & Activities</h2>
+        <div class="cert-grid">
+            <div class="cert-badge fade-in">Python Full-Stack Development</div>
+            <div class="cert-badge fade-in">Google Ads Bootcamp</div>
+            <div class="cert-badge fade-in">IEEE Participant</div>
+            <div class="cert-badge fade-in">Paper Presentation</div>
+            <div class="cert-badge fade-in">Student Coordinator</div>
+            <div class="cert-badge fade-in">CODEFIESTA 3.0 Participant</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shanmukh M Hebballi. All rights reserved.</p>
+        <p>Built with passion using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
